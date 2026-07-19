@@ -1,4 +1,7 @@
 const STORE = { products: "nilachal_products", orders: "nilachal_orders", catalogVersion: "nilachal_catalog_version" };
+const ADMIN_SESSION = "nilachal_admin_authenticated";
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "admin";
 const read = (key, fallback = []) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
 const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 const money = value => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
@@ -139,4 +142,44 @@ form.addEventListener("submit", async event => {
 });
 
 function toast(message) { const el = document.querySelector("#toast"); el.textContent = message; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2000); }
-renderDashboard();
+
+const adminLogin = document.querySelector("#adminLogin");
+const adminApp = document.querySelector("#adminApp");
+const adminLoginForm = document.querySelector("#adminLoginForm");
+const loginError = document.querySelector("#loginError");
+
+function showAdmin() {
+  adminLogin.hidden = true;
+  adminApp.hidden = false;
+  loginError.hidden = true;
+  renderDashboard();
+}
+
+function showLogin() {
+  adminApp.hidden = true;
+  adminLogin.hidden = false;
+  adminLoginForm.reset();
+  loginError.hidden = true;
+  adminLoginForm.username.focus();
+}
+
+adminLoginForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(adminLoginForm));
+  if (data.username !== ADMIN_USERNAME || data.password !== ADMIN_PASSWORD) {
+    loginError.hidden = false;
+    adminLoginForm.password.value = "";
+    adminLoginForm.password.focus();
+    return;
+  }
+  sessionStorage.setItem(ADMIN_SESSION, "true");
+  showAdmin();
+});
+
+document.querySelector("#adminLogout").addEventListener("click", () => {
+  sessionStorage.removeItem(ADMIN_SESSION);
+  showLogin();
+});
+
+if (sessionStorage.getItem(ADMIN_SESSION) === "true") showAdmin();
+else showLogin();
