@@ -189,7 +189,6 @@ function closeCheckout() { els.checkout.classList.remove("open"); els.checkout.s
 function showToast(message) { els.toast.textContent = message; els.toast.classList.add("show"); setTimeout(() => els.toast.classList.remove("show"), 2300); }
 
 document.querySelector("#openCart").addEventListener("click", toggleCart);
-document.querySelector("#closeCart").addEventListener("click", closeCart);
 document.querySelector("#continueShopping").addEventListener("click", () => {
   closeCart();
   document.querySelector("#products").scrollIntoView({ behavior: "smooth" });

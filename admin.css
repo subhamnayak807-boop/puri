@@ -46,7 +46,11 @@
 .admin-product p { margin: 0; color: var(--muted); font-size: 13px; }
 .admin-product .visibility { color: #31702d; font-size: 12px; }
 .admin-product .visibility.off { color: #9b3428; }
+.admin-product-actions { display: flex; gap: 8px; }
 .admin-product button { border: 1px solid var(--line); background: white; padding: 9px 13px; cursor: pointer; }
+.admin-product button:hover { background: #f8f1e5; }
+.admin-product .delete-product { color: var(--red); border-color: rgba(141,29,19,.3); }
+.admin-product .delete-product:hover { color: white; background: var(--red); }
 .orders-table-wrap { overflow-x: auto; padding: 0; }
 table { width: 100%; border-collapse: collapse; min-width: 770px; }
 th, td { padding: 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -77,6 +81,7 @@ td select { padding: 8px; min-width: 150px; }
   .admin-product { grid-template-columns: 65px 1fr auto; }
   .admin-product img { width: 65px; height: 60px; }
   .admin-product .visibility { display: none; }
+  .admin-product-actions { flex-direction: column; }
 }
 @media (max-width: 540px) {
   .admin-login { padding: 18px; }

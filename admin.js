@@ -1,4 +1,4 @@
-const STORE = { products: "nilachal_products", orders: "nilachal_orders", catalogVersion: "nilachal_catalog_version" };
+const STORE = { products: "nilachal_products", cart: "nilachal_cart", orders: "nilachal_orders", catalogVersion: "nilachal_catalog_version" };
 const ADMIN_SESSION = "nilachal_admin_authenticated";
 const ADMIN_USERNAME = "admin";
 const ADMIN_PASSWORD = "admin";
@@ -52,8 +52,19 @@ function renderDashboard() {
 
 function renderProducts() {
   const products = read(STORE.products);
-  document.querySelector("#adminProducts").innerHTML = products.map(product => `<div class="admin-product"><img src="${product.image}" alt=""><div><h3>${product.name}</h3><p>${product.variants.map(v => `${v.label}: ${money(v.price)}`).join(" · ")}</p></div><span class="visibility ${product.active === false ? "off" : ""}">${product.active === false ? "Hidden" : "Visible"}</span><button data-edit="${product.id}">Edit</button></div>`).join("");
+  document.querySelector("#adminProducts").innerHTML = products.length ? products.map(product => `<div class="admin-product"><img src="${product.image}" alt=""><div><h3>${product.name}</h3><p>${product.variants.map(v => `${v.label}: ${money(v.price)}`).join(" · ")}</p></div><span class="visibility ${product.active === false ? "off" : ""}">${product.active === false ? "Hidden" : "Visible"}</span><div class="admin-product-actions"><button data-edit="${product.id}">Edit</button><button class="delete-product" data-delete="${product.id}">Delete</button></div></div>`).join("") : `<div class="empty-admin">No products yet. Add a product to show it on the storefront.</div>`;
   document.querySelectorAll("[data-edit]").forEach(button => button.addEventListener("click", () => openProduct(button.dataset.edit)));
+  document.querySelectorAll("[data-delete]").forEach(button => button.addEventListener("click", () => deleteProduct(button.dataset.delete)));
+}
+
+function deleteProduct(id) {
+  const products = read(STORE.products);
+  const product = products.find(item => item.id === id);
+  if (!product || !window.confirm(`Delete ${product.name}? This cannot be undone.`)) return;
+  write(STORE.products, products.filter(item => item.id !== id));
+  write(STORE.cart, read(STORE.cart).filter(item => item.productId !== id));
+  renderProducts();
+  toast(`${product.name} deleted`);
 }
 
 function renderOrders() {

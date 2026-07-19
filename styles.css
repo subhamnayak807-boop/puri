@@ -172,10 +172,6 @@ footer p, footer a { display: block; font-size: 12px; line-height: 1.5; margin: 
 .drawer-head { display: flex; justify-content: space-between; align-items: start; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
 .drawer-head h2 { margin: 0; font-size: 32px; }
 .icon-button { border: 0; background: transparent; font-size: 32px; line-height: 1; cursor: pointer; }
-.cart-close { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(141,29,19,.28); border-radius: 50%; color: var(--red); background: #f7e8d5; transition: color .2s, background .2s, transform .2s; }
-.cart-close:hover { color: white; background: var(--red); transform: rotate(90deg); }
-.cart-close:focus-visible { outline: 3px solid rgba(185,118,18,.35); outline-offset: 3px; }
-.cart-close svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .cart-items { flex: 1; overflow: auto; padding: 15px 0; }
 .empty-cart { text-align: center; padding: 60px 20px; color: var(--muted); }
 .cart-item { display: grid; grid-template-columns: 74px 1fr auto; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line); }
