@@ -1,6 +1,6 @@
-# Nilachal Prasad storefront
+# Soul of Puri storefront
 
-A dependency-free prototype storefront and admin dashboard for Nilachal Prasad.
+A dependency-free prototype storefront and admin dashboard for Soul of Puri — “Bringing the Essence of Puri to Every Home.”
 
 ## Preview locally
 

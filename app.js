@@ -205,7 +205,7 @@ document.querySelector("#checkoutForm").addEventListener("submit", event => {
   const data = Object.fromEntries(new FormData(event.currentTarget));
   const total = subtotal();
   const order = {
-    id: `NP${String(Date.now()).slice(-6)}`,
+    id: `SP${String(Date.now()).slice(-6)}`,
     date: new Date().toISOString(),
     customer: data,
     items: cart.map(item => ({ ...item })),
@@ -219,7 +219,7 @@ document.querySelector("#checkoutForm").addEventListener("submit", event => {
   document.querySelector("#checkoutFormWrap").hidden = true;
   const success = document.querySelector("#orderSuccess");
   success.hidden = false;
-  const whatsappText = encodeURIComponent(`Jai Jagannath! I placed order ${order.id} on Nilachal Prasad. Please confirm my order.`);
+  const whatsappText = encodeURIComponent(`Jai Jagannath! I placed order ${order.id} on Soul of Puri. Please confirm my order.`);
   success.innerHTML = `<div class="success-icon">✓</div><p class="eyebrow">ORDER RECEIVED</p><h2>Thank you, ${data.name.split(" ")[0]}.</h2><p>Keep this order number to track your Prasad:</p><div class="order-number">${order.id}</div><p>We will review the order and confirm shipping and payment details.</p><a class="button primary" target="_blank" rel="noreferrer" href="https://wa.me/917978007482?text=${whatsappText}">Confirm on WhatsApp</a>`;
 });
 

@@ -1,0 +1,92 @@
+.tour-page { background: #fffaf0; }
+.tour-header { position: sticky; z-index: 20; top: 0; height: 84px; padding: 0 5vw; display: flex; align-items: center; justify-content: space-between; background: rgba(255,250,240,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+.header-enquiry { padding: 12px 20px; color: white; background: var(--red); font-size: 12px; font-weight: 700; }
+.tour-hero { position: relative; min-height: calc(100vh - 84px); display: flex; align-items: center; overflow: hidden; color: white; }
+.tour-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tour-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,10,5,.88) 0%, rgba(49,17,8,.61) 42%, rgba(45,16,7,.08) 73%), linear-gradient(0deg, rgba(30,10,4,.35), transparent 45%); }
+.tour-hero-content { position: relative; z-index: 1; width: min(720px, 88%); margin-left: 7vw; padding: 80px 0; }
+.tour-kicker { margin: 0 0 18px; color: #e4a837; font-size: 10px; font-weight: 800; letter-spacing: .22em; }
+.tour-hero .tour-kicker { color: #ffd477; }
+.tour-hero h1 { max-width: 720px; margin: 0 0 25px; font-size: clamp(48px, 6vw, 82px); line-height: 1.04; text-shadow: 0 4px 22px rgba(0,0,0,.35); }
+.tour-hero-content > p:not(.tour-kicker) { max-width: 610px; color: #f3e7df; font-size: 17px; line-height: 1.75; }
+.tour-hero-actions { display: flex; gap: 13px; margin-top: 32px; }
+.tour-primary, .tour-secondary { min-height: 50px; padding: 0 23px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; transition: transform .2s, background .2s; }
+.tour-primary { color: white; background: var(--red); box-shadow: 0 10px 25px rgba(73,9,5,.3); }
+.tour-secondary { color: #44170d; background: #fff8e8; }
+.tour-primary:hover, .tour-secondary:hover { transform: translateY(-2px); }
+.hero-price { position: absolute; z-index: 2; right: 5vw; bottom: 42px; min-width: 220px; padding: 20px 24px; display: grid; color: #48160c; background: rgba(255,244,218,.94); border-top: 4px solid #d28a22; box-shadow: 0 16px 45px rgba(42,10,3,.28); }
+.hero-price span, .hero-price small { font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.hero-price strong { margin: 5px 0; font-family: "Libre Baskerville", serif; font-size: 31px; }
+.hero-price small { color: var(--muted); letter-spacing: 0; }
+.tour-trust { padding: 24px 7vw; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; color: #f4dfce; background: #35130c; }
+.tour-trust span { display: flex; align-items: center; gap: 13px; font-size: 12px; font-weight: 600; }
+.tour-trust b { color: #e5ad49; font-family: "Libre Baskerville", serif; font-size: 20px; }
+.packages-section { padding: 105px 6vw 85px; background: linear-gradient(145deg, #f5ead6, #ead7b7); }
+.packages-heading { display: flex; align-items: end; justify-content: space-between; gap: 50px; margin-bottom: 46px; }
+.packages-heading h2, .included-copy h2, .tour-cta h2 { margin: 0; font-size: clamp(34px, 4vw, 50px); letter-spacing: -.035em; }
+.packages-heading > p { max-width: 510px; margin: 0; color: var(--muted); line-height: 1.7; }
+.packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.package-card { position: relative; background: #fffdf8; border: 1px solid rgba(79,35,13,.16); box-shadow: 0 16px 42px rgba(70,33,10,.09); transition: transform .25s, box-shadow .25s; }
+.package-card:hover { transform: translateY(-6px); box-shadow: 0 25px 55px rgba(70,33,10,.16); }
+.package-card.featured { border: 2px solid #c78826; }
+.popular-ribbon { position: absolute; z-index: 3; top: -13px; left: 50%; transform: translateX(-50%); padding: 7px 16px; color: white; background: var(--red); font-size: 9px; font-weight: 800; letter-spacing: .13em; white-space: nowrap; }
+.package-image { position: relative; height: 235px; overflow: hidden; }
+.package-image:after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(42,14,7,.55), transparent 55%); }
+.package-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.package-card:hover .package-image img { transform: scale(1.035); }
+.package-image span { position: absolute; z-index: 1; left: 17px; bottom: 15px; padding: 6px 9px; color: #4b210b; background: #f7cc72; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.package-body { padding: 25px; }
+.package-duration { margin: 0 0 8px; color: var(--gold-dark); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.package-body h3 { margin: 0 0 12px; font-size: 23px; }
+.package-body > p:not(.package-duration) { min-height: 63px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.package-body ul { margin: 19px 0 24px; padding: 0; display: grid; gap: 11px; list-style: none; }
+.package-body li { position: relative; padding-left: 22px; color: #61473b; font-size: 12px; }
+.package-body li:before { content: "✓"; position: absolute; left: 0; color: #55803f; font-weight: 800; }
+.package-footer { padding-top: 20px; display: flex; align-items: end; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); }
+.package-footer > div { display: grid; }
+.package-footer small { color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .1em; }
+.package-footer strong { margin: 3px 0; color: var(--red); font-family: "Libre Baskerville", serif; font-size: 24px; }
+.package-footer span { color: var(--muted); font-size: 9px; }
+.package-footer a { padding: 11px 13px; color: white; background: var(--red); font-size: 10px; font-weight: 800; white-space: nowrap; }
+.pricing-note { margin: 25px auto 0; max-width: 850px; color: var(--muted); text-align: center; font-size: 10px; line-height: 1.6; }
+.included-section { padding: 100px 7vw; display: grid; grid-template-columns: .75fr 1.25fr; gap: 8vw; align-items: center; background: #fffaf0; }
+.included-copy > p:last-child { color: var(--muted); line-height: 1.75; }
+.included-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.included-grid > div { padding: 30px; border: 1px solid var(--line); margin: -1px 0 0 -1px; }
+.included-grid span { width: 43px; height: 43px; display: grid; place-items: center; color: var(--gold-dark); background: #f3e3c3; border-radius: 50%; font-size: 19px; }
+.included-grid h3 { margin: 17px 0 8px; font-size: 17px; }
+.included-grid p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.tour-cta { padding: 90px 20px; color: white; text-align: center; background: linear-gradient(rgba(53,15,8,.78), rgba(53,15,8,.82)), url("assets/puri-bada-danda.png") center 47%/cover; }
+.tour-cta h2 { max-width: 760px; margin: 0 auto; }
+.tour-cta > p:not(.tour-kicker) { margin: 19px auto 28px; color: #ead8ce; }
+.tour-cta .tour-primary { background: #d9972c; }
+.tour-footer { padding-top: 50px; }
+@media (max-width: 1000px) {
+  .packages-grid { grid-template-columns: 1fr 1fr; }
+  .package-card:last-child { grid-column: 1 / -1; }
+  .included-section { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .tour-header { height: 70px; padding: 0 18px; }
+  .tour-header nav { display: none; }
+  .tour-header .brand img { width: 43px; height: 43px; }
+  .header-enquiry { padding: 10px 13px; font-size: 10px; }
+  .tour-hero { min-height: 720px; align-items: end; }
+  .tour-hero > img { object-position: 57% center; }
+  .tour-hero-shade { background: linear-gradient(0deg, rgba(30,10,5,.94) 0%, rgba(43,13,6,.58) 65%, rgba(43,13,6,.08)); }
+  .tour-hero-content { width: auto; margin: 0; padding: 70px 22px 130px; }
+  .tour-hero h1 { font-size: 45px; }
+  .tour-hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-price { left: 22px; right: 22px; bottom: 20px; min-width: 0; padding: 13px 18px; }
+  .hero-price strong { font-size: 24px; }
+  .tour-trust { grid-template-columns: 1fr; padding: 23px 22px; }
+  .packages-section { padding: 75px 20px 60px; }
+  .packages-heading { display: block; }
+  .packages-heading > p { margin-top: 18px; }
+  .packages-grid { grid-template-columns: 1fr; }
+  .package-card:last-child { grid-column: auto; }
+  .package-image { height: 250px; }
+  .included-section { padding: 75px 22px; }
+  .included-grid { grid-template-columns: 1fr; }
+  .tour-footer { grid-template-columns: 1fr; }
+}
