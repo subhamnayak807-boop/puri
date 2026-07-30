@@ -38,7 +38,7 @@ button { color: inherit; }
 .brand img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
 .brand span { display: grid; line-height: 1; text-align: center; }
 .brand strong { font-family: "Libre Baskerville", serif; font-size: 20px; }
-.brand small { color: var(--gold-dark); font-size: 9px; letter-spacing: .34em; margin-top: 6px; }
+.brand small { max-width: 250px; color: var(--gold-dark); font-size: 8px; line-height: 1.25; letter-spacing: .08em; margin-top: 6px; }
 nav { display: flex; gap: 34px; font-size: 14px; font-weight: 600; }
 nav a, footer a { transition: color .2s; }
 nav a:hover, footer a:hover { color: var(--gold-dark); }
@@ -111,6 +111,19 @@ h1 { font-size: clamp(42px, 5.2vw, 72px); line-height: 1.08; letter-spacing: -.0
 .product-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; margin-top: 22px; }
 .product-actions select { border: 1px solid var(--line); background: var(--cream); padding: 0 12px; min-height: 47px; color: var(--ink); }
 .product-actions .button { min-height: 47px; }
+.travel-offer { position: relative; display: grid; grid-template-columns: minmax(320px, .9fr) 1.1fr; margin: 54px 6vw; overflow: hidden; color: #fff8e9; background: linear-gradient(115deg, #48140d, #8d2416); border: 1px solid #d49a36; box-shadow: 0 20px 55px rgba(102,34,15,.22); transition: transform .25s, box-shadow .25s; }
+.travel-offer:hover { transform: translateY(-4px); box-shadow: 0 26px 65px rgba(102,34,15,.3); }
+.travel-offer-image { position: relative; min-height: 290px; overflow: hidden; }
+.travel-offer-image:after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 65%, #54160e); }
+.travel-offer-image img { width: 100%; height: 100%; object-fit: cover; }
+.travel-offer-image span { position: absolute; z-index: 1; top: 18px; left: 18px; padding: 7px 12px; color: #4b2407; background: #ffd16b; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.travel-offer-copy { align-self: center; padding: 42px 5vw 42px 3vw; }
+.travel-offer-copy .eyebrow { color: #f4c45c; }
+.travel-offer-copy h2 { margin: 0 0 14px; font-size: clamp(28px, 3.1vw, 44px); }
+.travel-offer-copy > p:not(.eyebrow) { max-width: 650px; margin: 0; color: #ead6ca; line-height: 1.7; }
+.travel-offer-meta { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 27px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); }
+.travel-offer-meta strong { color: #ffd474; font-family: "Libre Baskerville", serif; font-size: 19px; }
+.travel-offer-meta span { padding: 12px 17px; background: #fff8eb; color: var(--red); font-size: 12px; font-weight: 800; }
 .story-section { display: grid; grid-template-columns: 1fr 1fr; background: #efe1c4; }
 .story-image img { width: 100%; height: 100%; object-fit: cover; min-height: 700px; }
 .story-copy { padding: 100px 8vw; display: flex; flex-direction: column; justify-content: center; }
@@ -220,6 +233,9 @@ footer p, footer a { display: block; font-size: 12px; line-height: 1.5; margin: 
   .offer-strip { grid-template-columns: 85px 1fr; }
   .offer-strip .button { display: none; }
   .flag-thumb { width: 80px; height: 80px; }
+  .travel-offer { grid-template-columns: 1fr; }
+  .travel-offer-image { min-height: 330px; }
+  .travel-offer-image:after { background: linear-gradient(180deg, transparent 72%, #54160e); }
   .story-section { grid-template-columns: 1fr; }
   .story-image img { min-height: 500px; }
   .track-section { grid-template-columns: 1fr; gap: 35px; }
@@ -246,6 +262,11 @@ footer p, footer a { display: block; font-size: 12px; line-height: 1.5; margin: 
   .section-heading { display: block; }
   .product-grid { grid-template-columns: 1fr; }
   .product-actions { grid-template-columns: 1fr; }
+  .travel-offer { margin: 34px 20px; }
+  .travel-offer-image { min-height: 230px; }
+  .travel-offer-copy { padding: 30px 22px; }
+  .travel-offer-meta { align-items: stretch; flex-direction: column; }
+  .travel-offer-meta span { text-align: center; }
   .story-image img { min-height: 410px; }
   .story-copy { padding: 70px 22px; }
   .track-section { padding: 70px 22px; }
